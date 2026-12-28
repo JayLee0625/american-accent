@@ -75,6 +75,7 @@ p,h1,h2,h3{margin:0;font-weight:700}h1{line-height:1.05}.txt{font:400 16px/1.5 "
 <h2 id="lt">음원을 확인하는 중이에요</h2>
 <p id="lmsg" class="txt" aria-live="polite">잠시만 기다려 주세요.</p>
 <button id="drv" class="go" style="margin:14px 0;font-size:23px" hidden>구글 드라이브에서 불러오기</button>
+<div id="lg" hidden><label class="f" for="lpw">비밀번호</label><input type="password" id="lpw" autocomplete="current-password" autocapitalize="off"><button class="go" id="lgo" style="margin-top:12px;font-size:23px">들어가기</button></div><div class="pg" id="lpg" style="background:var(--line);margin:10px 0" hidden><i id="lpi"></i></div>
 <details id="man"><summary>음원 넣기</summary>
 <p class="txt">내 CD에서 옮긴 mp3나 구글 드라이브의 AAT_CD 묶음(zip)을 골라 주세요. 여러 개를 한꺼번에 골라도 돼요. 이 기기에만 저장되고, 한 번만 넣으면 돼요.</p><p class="txt" id="needz" style="margin-top:6px"></p>
 <div class="load"><label class="pick">파일 고르기<input id="files" type="file" accept=".mp3,.m4a,.wav,.zip,audio/*,application/zip" multiple></label><label class="pick" id="dirl">폴더째 고르기<input id="dir" type="file" webkitdirectory multiple></label></div>
@@ -94,7 +95,7 @@ p,h1,h2,h3{margin:0;font-weight:700}h1{line-height:1.05}.txt{font:400 16px/1.5 "
 <label class="f" for="azv">AI 원어민 목소리</label><select id="azv"><option value="en-US-AvaMultilingualNeural">여자 (Ava)</option><option value="en-US-AndrewMultilingualNeural">남자 (Andrew)</option></select>
 <button class="go" id="azgo" style="margin-top:14px">연결 확인하기</button>
 <p class="txt" style="margin-top:10px">Native Lab에 쓰던 내 Azure를 함께 써요. 채점할 때만 녹음을 Microsoft Azure로 보내고, 무료 사용량도 두 사이트가 나눠 써요.</p></div>
-<div class="card" style="margin-top:16px"><h2 style="font-size:26px">음원과 기록</h2><p class="txt" id="cdn" style="margin:4px 0 10px"></p><button id="more2" style="width:100%">음원 넣기</button><div class="two"><button id="bkup">기록 내려받기</button><label class="pick" style="font-size:22px">기록 불러오기<input id="bkin" type="file" accept=".json,application/json"></label></div><p class="txt">기록은 이 브라우저에만 있어요. 가끔 내려받아 두면 기기를 바꿔도 이어갈 수 있어요. 목소리 녹음은 들어가지 않아요.</p></div></section>
+<div class="card" style="margin-top:16px"><h2 style="font-size:26px">음원과 기록</h2><p class="txt" id="cdn" style="margin:4px 0 10px"></p><p class="txt" id="csy" style="margin:-6px 0 10px"></p><button id="more2" style="width:100%">음원 넣기</button><div class="two"><button id="bkup">기록 내려받기</button><label class="pick" style="font-size:22px">기록 불러오기<input id="bkin" type="file" accept=".json,application/json"></label></div><p class="txt" id="cbk"></p><button class="lnk" id="lout" hidden>이 기기에서 로그아웃</button></div></section>
 
 <section id="v-map" hidden><div class="hd"><div><p id="mw"></p><h1>50개 주 탐험 지도</h1></div></div>
 <div class="paper map" id="mmap"></div><div id="regs"></div>
@@ -165,6 +166,7 @@ p,h1,h2,h3{margin:0;font-weight:700}h1{line-height:1.05}.txt{font:400 16px/1.5 "
 <script src="stamp.js"></script>
 <script src="skill.js"></script>
 <script src="azure.js"></script>
+<script src="config.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),SR=24000,DAY=864e5;
@@ -182,8 +184,8 @@ let T=[],cur=null,pcm=null,segs=[],si=0,step=0,A=null,R=null,mineBuf=null,busy=0
 const mem=new Map();let idb=null;
 const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('aat',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);setTimeout(()=>r(null),4000)}catch{r(null)}});
 const tx=(m,f)=>new Promise((ok,no)=>{const t=idb.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
-async function put(k,f){mem.set(k,f);if(!idb)return false;try{await tx('readwrite',s=>s.put(f,k));return true}catch{return false}}
-async function getF(k){const f=mem.get(k)||(idb?await tx('readonly',s=>s.get(k)).catch(()=>null):null);return f||null}
+const HAVE=new Set();async function put(k,f){mem.set(k,f);if(TRACKS[k])HAVE.add(k);if(!idb)return false;try{await tx('readwrite',s=>s.put(f,k));return true}catch{return false}}
+async function getF(k){const f=mem.get(k)||(idb?await tx('readonly',s=>s.get(k)).catch(()=>null):null);return f||(cloud()&&TRACKS[k]?pull(k):null)}
 
 /* 구글 드라이브: 본인 드라이브의 음원 묶음을 필요한 만큼만 받아 이 기기에 보관 */
 const GD='Google Drive';let mcpP=null,ids=ls.get('drv',{});const getting={};
@@ -195,17 +197,33 @@ async function findDrive(){const o={};let t;do{const j=json(await gd('search_fil
 function unzip(u){const d=new DataView(u.buffer,u.byteOffset,u.byteLength),o={},td=new TextDecoder();let p=0;while(p+30<u.length&&d.getUint32(p,true)===0x04034b50){const n=d.getUint32(p+18,true),l=d.getUint16(p+26,true),x=d.getUint16(p+28,true),s=p+30+l+x;o[td.decode(u.subarray(p+30,p+30+l)).replace(/\.mp3$/,'').normalize('NFC')]=new Blob([u.slice(s,s+n)],{type:'audio/mpeg'});p=s+n}return o}
 async function fromDrive(k){const name=PACKN[PACKS[k]],id=ids[name];if(!id)return null;
  await(getting[name]??=(async()=>{const s=b64(await gd('download_file_content',{fileId:id}));if(!s)throw{code:'empty'};const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const z=unzip(u);for(const q in z)if(TRACKS[q])await put(q,z[q])})().finally(()=>delete getting[name]));return mem.get(k)||null}
-const drvErr=e=>e?.code==='none'?'여기서는 구글 드라이브에 연결할 수 없어요. 브라우저에서 Claude에 로그인한 뒤 이 주소를 열어주세요.':/not_connected|auth/i.test(e?.code||'')?'Claude 설정의 커넥터에서 Google Drive를 연결한 뒤 다시 눌러주세요.':'구글 드라이브에서 불러오지 못했어요. 연결을 허용했는지 확인하고 다시 눌러주세요.';
+const drvErr0=e=>e?.code==='none'?'여기서는 구글 드라이브에 연결할 수 없어요. 브라우저에서 Claude에 로그인한 뒤 이 주소를 열어주세요.':/not_connected|auth/i.test(e?.code||'')?'Claude 설정의 커넥터에서 Google Drive를 연결한 뒤 다시 눌러주세요.':'구글 드라이브에서 불러오지 못했어요. 연결을 허용했는지 확인하고 다시 눌러주세요.';
 const withDrive=()=>{for(const k in PACKS)if(ids[PACKN[PACKS[k]]]&&!T.includes(k))T.push(k);sortT();cdBox()};
 async function connect(){$('drv').hidden=true;$('lt').textContent='음원을 불러오는 중이에요';$('lmsg').textContent='내 구글 드라이브에서 찾고 있어요. 연결을 묻는 창이 뜨면 허용해 주세요.';
  try{if(!await findDrive())throw{code:'nofile'};withDrive();if(!cur)await start();else fillTracks(cur.slice(0,3))}
- catch(e){if(T.length&&cur)return;$('empty').hidden=false;$('drv').hidden=false;$('lt').textContent='음원을 연결해 주세요';$('lmsg').textContent=e?.code==='nofile'?'내 구글 드라이브에 음원 묶음이 없어요. 아래에서 가지고 있는 mp3를 직접 넣어주세요.':drvErr(e);if(e?.code==='nofile')$('man').open=true}}
+ catch(e){if(T.length&&cur)return;$('empty').hidden=false;$('drv').hidden=false;$('lt').textContent='음원을 연결해 주세요';$('lmsg').textContent=e?.code==='nofile'?'내 구글 드라이브에 음원 묶음이 없어요. 아래에서 가지고 있는 mp3를 직접 넣어주세요.':srvMsg(e);if(e?.code==='nofile')$('man').open=true}}
 async function start(){if(nav!=='free'&&!ses){ready=true;$('empty').hidden=true;fillTracks(T[0].slice(0,3));return paint()}ready=true;let k=ls.get('last');if(!T.includes(k))k=T[0];const at=ls.get('seg');fillTracks(k.split('/')[0]);await openTrack(k,at)}
 
 /* 기록: 기기에 저장하고, 로그인된 페이지에서는 내 계정 전용 공간에도 저장 */
 let col=null;const pend={};
 const docId=k=>{let h=5381;for(const c of k)h=(h*33^c.codePointAt(0))>>>0;return 't'+h.toString(36)};
-function save(k){ls.set('prog',prog);ls.set('days',days);push(docId(k),{key:k,data:JSON.stringify(prog[k]||{})});push('days',{key:'days',data:JSON.stringify(days)})}
+/* 내 서버: 비밀번호는 저장하지 않고, 이 기기용 열쇠만 보관 */
+const cloud=()=>!!(AAT_API&&ls.get('tk',''));let csT=0,csBusy=false,csAgain=false,csAt=0;
+async function srv(action,data={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),90000);let j;try{const r=await fetch(AAT_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:ls.get('tk',''),...data}),signal:c.signal});j=await r.json()}catch{throw{code:'net'}}finally{clearTimeout(t)}if(!j.ok){if(j.error==='bad-token'){ls.set('tk','');setTimeout(askLogin)}throw{code:j.error}}return j}
+const srvMsg=e=>({'wrong-password':'비밀번호가 달라요. 다시 확인해 주세요.',locked:'비밀번호를 여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해주세요.','password-not-set':'서버에 비밀번호가 아직 없어요. 스크립트 속성에 AAT_PASSWORD를 넣어 주세요.','password-too-short':'서버 비밀번호는 8자 이상이어야 해요.','no-file':'구글 드라이브 폴더에서 이 음원 묶음을 찾지 못했어요.','bad-token':'비밀번호를 다시 넣어 주세요.'})[e?.code]||'내 서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해주세요.';
+const pulling={};async function pull(k){const name=PACKN[PACKS[k]],show=$('empty').hidden;if(show){$('empty').hidden=false;$('lg').hidden=$('man').hidden=$('eok').hidden=$('drv').hidden=true;$('lt').textContent='음원을 받는 중이에요';$('lmsg').textContent='이 음원은 처음이라 내 드라이브에서 가져와요. 잠시만 기다려 주세요.'}try{await(pulling[name]??=(async()=>{const r=await srv('pack',{name}),b=atob(r.data),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const z=unzip(u);for(const q in z)if(TRACKS[q])await put(q,z[q])})().finally(()=>delete pulling[name]))}finally{$('man').hidden=false;if(show)$('empty').hidden=true}return mem.get(k)||null}
+function mergeRec(o){for(const k in o.prog||{}){const p=prog[k]??={};for(const s in o.prog[k])if(!p[s]||(o.prog[k][s].at||0)>(p[s].at||0))p[s]=o.prog[k][s]}for(const k in o.days||{})days[k]=Math.max(days[k]||0,o.days[k]);ls.set('prog',prog);ls.set('days',days)}
+async function cloudSync(first){if(!cloud())return;if(csBusy){csAgain=true;return}csBusy=true;try{const r=await srv('save',{record:{prog,days}});mergeRec(r.record);csAt=Date.now();ls.set('dirty',0);if(!ses&&$('seal').hidden){if(first)setDay();paint()}}catch{}finally{csBusy=false;if(csAgain){csAgain=false;cloudSync()}}}
+const cloudSoon=()=>{ls.set('dirty',1);if(!cloud())return;clearTimeout(csT);csT=setTimeout(()=>cloudSync(),2500)};
+addEventListener('online',()=>cloudSync());document.addEventListener('visibilitychange',()=>{if(!cloud())return;if(document.hidden){if(ls.get('dirty',0)){clearTimeout(csT);cloudSync()}}else if(!ses&&Date.now()-csAt>60000)cloudSync(!allDoneToday())});
+const allDoneToday=()=>doneOn(ymd()).length>0;
+function askLogin(){$('empty').hidden=false;$('lg').hidden=false;$('eok').hidden=true;$('lt').textContent='내 비밀번호를 넣어 주세요';$('lmsg').textContent='처음 한 번만 넣으면 음원과 기록을 알아서 가져와요.';$('man').open=false}
+async function bring(){const all=Object.keys(TRACKS);T=all;sortT();if(!ready)await start();const L=[...new Set(TR.flatMap(t=>[...t.feel,...t.body]).filter(x=>!HAVE.has(x[0])).map(x=>PACKS[x[0]]))];if(!L.length)return true;$('empty').hidden=false;$('lg').hidden=true;$('eok').hidden=true;$('lpg').hidden=false;$('lt').textContent='음원을 받는 중이에요';let i=0;try{for(const p of L){$('lmsg').textContent=`${i+1} / ${L.length}. 처음 한 번만 받아요. 화면을 켜두세요.`;$('lpi').style.width=(i+.3)/L.length*100+'%';await pull(all.find(k=>PACKS[k]===p));i++;$('lpi').style.width=i/L.length*100+'%'}$('empty').hidden=true;return true}catch(e){$('lt').textContent='음원을 다 받지 못했어요';$('lmsg').textContent=srvMsg(e);if(cloud()){$('drv').hidden=false;$('drv').textContent='다시 받기'}return false}finally{$('lpg').hidden=true}}
+$('drv').onclick=()=>{$('drv').hidden=true;bring()};
+async function login(){const b=$('lgo'),v=$('lpw').value;if(!v){$('lmsg').textContent='비밀번호를 넣어 주세요.';return}b.disabled=true;$('lmsg').textContent='확인하는 중이에요…';try{const r=await srv('login',{password:v});ls.set('tk',r.token);$('lpw').value='';$('lg').hidden=true;$('empty').hidden=true;await cloudSync(true);try{navigator.storage?.persist?.()}catch{}await bring()}catch(e){$('lmsg').textContent=srvMsg(e)}finally{b.disabled=false}}
+$('lgo').onclick=login;$('lpw').onkeydown=e=>{if(e.key==='Enter')login()};
+$('lout').onclick=()=>{ls.set('tk','');askLogin();go('today')};
+function save(k){cloudSoon();ls.set('prog',prog);ls.set('days',days);push(docId(k),{key:k,data:JSON.stringify(prog[k]||{})});push('days',{key:'days',data:JSON.stringify(days)})}
 function push(id,v){if(!col)return;clearTimeout(pend[id]);pend[id]=setTimeout(async()=>{try{await col.doc(id).set(v);$('sync').textContent='기록은 휴대폰과 컴퓨터에서 이어져요.'}catch{$('sync').textContent='기록은 지금 이 기기에만 저장되고 있어요.'}},900)}
 async function sync(){$('sync').textContent='기록은 이 기기에 저장돼요.';try{const c=window.claude;if(!c?.use)return;const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const cc=db.collection('data/users/'+id),sn=await cc.get();
  sn.docs.forEach(d=>{const v=d.data();let o;try{o=JSON.parse(v.data)}catch{return}if(v.key==='days'){for(const k in o)days[k]=Math.max(days[k]||0,o[k])}else{const p=prog[v.key]??={};for(const s in o)if(!p[s]||(o[s].at||0)>(p[s].at||0))p[s]=o[s]}});
@@ -229,13 +247,13 @@ async function sortFiles(L){const out=new Map(),used=new Set(),rest=[];const put
  const by={};for(const k of used)by[k.slice(0,3)]=(by[k.slice(0,3)]||0)+1;
  for(const x of rest)if(!x.ok&&x.num){const c=x.c.filter(q=>!used.has(q[1])).sort((a,b)=>(by[b[1].slice(0,3)]||0)-(by[a[1].slice(0,3)]||0)||a[0]-b[0]);if(c.length)put1(x.f,c[0][1])}
  return out}
-function cdBox(){$('cds').replaceChildren(...['CD1','CD2','CD3','CD4'].map(c=>{const e=document.createElement('span'),n=Object.keys(TRACKS).filter(k=>k.startsWith(c)).length,m=T.filter(k=>k.startsWith(c+'/')).length;e.textContent=c.replace('CD','CD ')+' '+m+'/'+n;if(m>=n)e.className='full';return e}))}
+function cdBox(){$('cds').replaceChildren(...['CD1','CD2','CD3','CD4'].map(c=>{const e=document.createElement('span'),n=Object.keys(TRACKS).filter(k=>k.startsWith(c)).length,m=[...HAVE].filter(k=>k.startsWith(c+'/')).length;e.textContent=c.replace('CD','CD ')+' '+m+'/'+n;if(m>=n)e.className='full';return e}))}
 async function add(fs){let ok=0,tmp=0;const Z=[...fs].filter(f=>/\.zip$/i.test(f.name)),all=[...fs].filter(f=>/\.(mp3|m4a|wav)$/i.test(f.name));let zi=0,zbad=0;for(const f of Z){$('lmsg').textContent=`묶음 여는 중 ${++zi} / ${Z.length}. 화면을 켜두세요.`;let hit=0;try{const z=unzip(new Uint8Array(await f.arrayBuffer()));for(const q in z)if(TRACKS[q]){if(!await put(q,z[q]))tmp++;if(!T.includes(q))T.push(q);ok++;hit=1}}catch{}if(!hit)zbad++;cdBox()}const zok=ok;if(!all.length&&!Z.length){$('lmsg').textContent='mp3 파일을 골라 주세요.';return}
  $('lmsg').textContent='파일을 확인하는 중이에요. 화면을 켜두세요.';const M=all.length?await sortFiles(all):new Map(),no=all.filter(f=>!M.has(f));
  for(const[f,k]of M){$('lmsg').textContent=`저장하는 중 ${ok-zok+1} / ${M.size}. 화면을 켜두세요.`;if(!await put(k,f))tmp++;if(!T.includes(k))T.push(k);ok++;if(ok%5===0)cdBox()}
  sortT();cdBox();try{navigator.storage?.persist?.()}catch{}
  if(ok&&!ready){const h=$('empty').hidden;await start()}else if(ok){if(cur)fillTracks(cur.slice(0,3));paint()}
- const miss=Object.keys(TRACKS).length-T.length;$('lt').textContent=miss?'음원 넣기':'음원 준비 완료';$('lmsg').textContent=(ok?ok+'개를 저장했어요. ':'')+(no.length?`알아보지 못한 ${no.length}개는 뺐어요 (${no.slice(0,3).map(f=>f.name).join(', ')}${no.length>3?' 등':''}). `:'')+(miss?`아직 ${miss}개가 남았어요.`:'CD 1~4가 모두 들어왔어요.')+(tmp?` 저장 공간이 부족해서 ${tmp}개는 이 창을 닫으면 다시 넣어야 해요.`:'');$('drv').hidden=true;if(zbad)$('lmsg').textContent+=` 열지 못한 묶음이 ${zbad}개 있어요. AAT_CD로 시작하는 묶음인지 확인해 주세요.`;needBox();const need=needPack().length;if(!need&&!tmp&&!zbad&&!no.length&&ok)$('lt').textContent='이제 시작할 수 있어요';$('empty').hidden=false;$('eok').hidden=!T.length;if(ses)await show1()}
+ const miss=Object.keys(TRACKS).length-HAVE.size;$('lt').textContent=miss?'음원 넣기':'음원 준비 완료';$('lmsg').textContent=(ok?ok+'개를 저장했어요. ':'')+(no.length?`알아보지 못한 ${no.length}개는 뺐어요 (${no.slice(0,3).map(f=>f.name).join(', ')}${no.length>3?' 등':''}). `:'')+(miss?`아직 ${miss}개가 남았어요.`:'CD 1~4가 모두 들어왔어요.')+(tmp?` 저장 공간이 부족해서 ${tmp}개는 이 창을 닫으면 다시 넣어야 해요.`:'');$('drv').hidden=true;if(zbad)$('lmsg').textContent+=` 열지 못한 묶음이 ${zbad}개 있어요. AAT_CD로 시작하는 묶음인지 확인해 주세요.`;needBox();const need=needPack().length;if(!need&&!tmp&&!zbad&&!no.length&&ok)$('lt').textContent='이제 시작할 수 있어요';$('empty').hidden=false;$('eok').hidden=!T.length;if(ses)await show1()}
 const sortT=()=>T.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 $('eok').onclick=()=>{$('empty').hidden=true;scrollTo(0,0)};
 for(const i of['files','dir'])$(i).onchange=async e=>{const f=[...e.target.files];e.target.value='';if(f.length)await add(f)};
@@ -249,8 +267,8 @@ $('cd').onchange=()=>{const c=$('cd').value;fillTracks(c);openTrack(T.find(k=>k.
 async function openTrack(k,at){if(!k)return;stopAll();const my=++token;$('pos').textContent=$('sn').textContent=$('today').textContent='음원 받는 중…';busy=1;ui();
  try{if(!TRACKS[k])throw 0;const f=await getF(k);if(!f)throw{code:'miss'};const ab=await f.arrayBuffer(),x=await decode(ab);if(my!==token)return;pcm=x;cur=k;$('track').value=k;ls.set('last',k);$('empty').hidden=true;
   $('gap').value='p';la.pause();$('all').setAttribute('aria-pressed','false');cut();if(at!=null&&!segs.some(s=>s.id===at)){const q=known().find(s=>s.id===at);if(q){$('gap').value='all';cut()}}select(at!=null?Math.max(0,segs.findIndex(s=>s.id===at)):0);const c=counts();view(!c.P||at==null&&c.L>=8&&!prog[k]?._lec?'L':'P')}
- catch(e){if(my===token){$('pos').textContent='';$('empty').hidden=false;const no=e?.code==='miss';$('lt').textContent=no?'이 곡이 아직 없어요':'이 트랙을 열지 못했어요';$('drv').hidden=no;if(no)$('man').open=true;$('lmsg').textContent=no?`내 CD의 ${k.replace('/',' ')} 파일을 넣어 주세요.`:e?.code?drvErr(e):'음원을 다시 불러와 주세요.'}}
- finally{if(my===token){busy=0;ui();paint()}}}
+ catch(e){if(my===token){$('pos').textContent='';$('empty').hidden=false;const no=e?.code==='miss';$('lt').textContent=no?'이 곡이 아직 없어요':'이 트랙을 열지 못했어요';$('drv').hidden=no;if(no)$('man').open=true;$('lmsg').textContent=no?`내 CD의 ${k.replace('/',' ')} 파일을 넣어 주세요.`:e?.code?srvMsg(e):'음원을 다시 불러와 주세요.'}}
+ finally{if(my===token||cur===k&&!recorder){busy=0;ui();paint()}}}
 async function decode(ab){const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,SR),b=await new Promise((ok,no)=>{const p=c.decodeAudioData(ab,ok,no);p?.catch?.(no)});const a=b.getChannelData(0);if(b.numberOfChannels<2)return a;const d=b.getChannelData(1),o=new Float32Array(a.length);for(let i=0;i<o.length;i++)o[i]=(a[i]+d[i])/2;return o}
 const known=()=>{const d=TRACKS[cur],o=[];for(let i=0;i<d.length;i+=3)o.push({s:d[i]/100,e:(d[i]+d[i+1])/100,id:'s'+Math.round(d[i]/10),c:d[i+2]});for(const s of o){const v=prog[cur]?.[s.id]?.cl;if(v!=null&&s.c<2)s.c=v}return o};
 const raws=()=>known().filter(s=>s.c===1||s.c===0&&$('gap').value==='all');
@@ -291,7 +309,7 @@ $('prev').onclick=()=>select(si-1);$('next').onclick=()=>select(si+1);
 $('memo').onchange=()=>{const p=P();p.memo=$('memo').value.trim();p.at=Date.now();save(cur);list()};
 $('hard').onclick=()=>{const p=P();p.hard=!p.hard;p.due=p.hard?ymd(new Date(Date.now()+DAY)):p.lv?p.due:'';p.at=Date.now();save(cur);list();ui()};
 function msg(t){$('msg').textContent=t;$('msg').hidden=!t;if(!t)$('alt').hidden=true}
-function done(i){if(ses){save(cur);return}const p=P();p.st=[...new Set([...(p.st||[]),i])];p.at=Date.now();save(cur)}
+function done(i){if(ses){P().at=Date.now();save(cur);return}const p=P();p.st=[...new Set([...(p.st||[]),i])];p.at=Date.now();save(cur)}
 
 /* 재생 */
 const au=new Audio();au.preload='auto';let url='',raf=0;
@@ -372,15 +390,15 @@ $('pickgo').onclick=()=>{const v=$('pick1').value;if(okD(v)){setStart(v);paint()
 $('pick2').oninput=()=>{const v=$('pick2').value;$('setn').textContent=note(v);$('setgo').disabled=!okD(v)||v===startD()};
 $('setgo').onclick=()=>{const v=$('pick2').value;if(!okD(v))return;setStart(v);$('setn').textContent=`${md(D0(v))}로 바꿨어요. `+note(v);$('setgo').disabled=true};
 $('tset').onclick=()=>go('set');$('setback').onclick=()=>go('today');
-function setV(){{const c=AZ.get();if(c.voice)$('azv').value=c.voice;azState();if(AZ.minutes()==null)AZ.token().then(()=>azState(),e=>azState(AZ.msg(e)));$('cdn').textContent=`음원 ${T.length} / ${Object.keys(TRACKS).length}곡이 이 기기에 있어요.`}const v=startD()||ymd();$('pick2').value=v;$('setn').textContent=note(v);$('setgo').disabled=!!startD()}
+function setV(){{const c=AZ.get();if(c.voice)$('azv').value=c.voice;azState();if(AZ.minutes()==null)AZ.token().then(()=>azState(),e=>azState(AZ.msg(e)));$('cdn').textContent=`음원 ${HAVE.size} / ${Object.keys(TRACKS).length}곡이 이 기기에 있어요.`+(cloud()?' 나머지는 필요할 때 알아서 받아요.':'');$('csy').textContent=cloud()?(csAt&&!ls.get('dirty',0)?'기록이 내 구글 드라이브에 저장돼 있어요.':'기록을 저장하는 중이거나, 아직 연결되지 않았어요.'):'';$('cbk').textContent=cloud()?'핸드폰과 컴퓨터에서 같은 비밀번호로 들어오면 기록이 이어져요. 목소리 녹음은 녹음한 기기에만 있어요.':'기록은 이 브라우저에만 있어요. 가끔 내려받아 두면 기기를 바꿔도 이어갈 수 있어요. 목소리 녹음은 들어가지 않아요.';$('lout').hidden=!cloud()}const v=startD()||ymd();$('pick2').value=v;$('setn').textContent=note(v);$('setgo').disabled=!!startD()}
 /* Azure 설정과 기록 백업 */
 function azState(t){const m=AZ.minutes();$('azs').textContent=t||(m!=null?`연결돼 있어요. 이번 달 ${m.toFixed(1)}분 썼어요. 무료는 한 달 300분이에요.`:'내 Azure 서버에 연결돼 있는지 확인해 보세요.')}
 $('azv').onchange=()=>AZ.set({voice:$('azv').value});
 $('azgo').onclick=async()=>{const b=$('azgo');b.disabled=true;azState('연결을 확인하는 중이에요…');try{const t='My sister bought a car.',a=await AZ.say(t),x=await decode(await a.arrayBuffer()),r=await AZ.assess(x,SR,t);const A0=Engine.analyze(x.slice(),SR),k=Skill.rubber('My *sis*ter bought a *car*.',r.words,A0,A0.lead);azState(`연결됐어요! AI 원어민을 시험 삼아 채점했더니 발음 ${r.acc}점${r.pros!=null?`, 억양 ${r.pros}점`:''}${k?`, 고무줄 ${k.total}점`:''}이 나왔어요.`+(r.pros==null?' 억양 점수는 나오지 않아 빼고 채점해요.':''))}catch(e){azState(AZ.msg(e))}finally{b.disabled=false}};
 $('bkup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'AAT',v:1,prog,days})],{type:'application/json'}));a.download='AAT 기록 '+ymd()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('bkin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='AAT'||typeof o.prog!=='object')throw 0;for(const k in o.prog){const p=prog[k]??={};for(const s in o.prog[k])if(!p[s]||(o.prog[k][s].at||0)>(p[s].at||0))p[s]=o.prog[k][s]}for(const k in o.days||{})days[k]=Math.max(days[k]||0,o.days[k]);ls.set('prog',prog);ls.set('days',days);$('cdn').textContent='기록을 불러왔어요.';setDay()}catch{$('cdn').textContent='이 파일은 기록 파일이 아니에요.'}};
+$('bkin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='AAT'||typeof o.prog!=='object')throw 0;mergeRec(o);cloudSoon();$('cdn').textContent='기록을 불러왔어요.';setDay()}catch{$('cdn').textContent='이 파일은 기록 파일이 아니에요.'}};
 $('more2').onclick=()=>$('more').onclick();
-const needPack=()=>[...new Set(TR.flatMap(t=>[...t.feel,...t.body]).filter(x=>!T.includes(x[0])).map(x=>PACKN[PACKS[x[0]]].replace('.zip','')))].sort();
+const needPack=()=>[...new Set(TR.flatMap(t=>[...t.feel,...t.body]).filter(x=>!HAVE.has(x[0])).map(x=>PACKN[PACKS[x[0]]].replace('.zip','')))].sort();
 function needBox(){const n=needPack();$('needz').textContent=n.length?`고무줄 3일에 필요한 묶음: ${n.join(', ')}`:'고무줄 3일에 필요한 음원이 모두 있어요.'}
 const EXT={};for(const t of TR)for(const[k,i,x]of[...t.feel,...t.body])EXT[k+i]=x.replaceAll('*','');
 const IC={feel:'<path d="M4 18v-3a11 11 0 0 1 22 0v3"/><rect x="3" y="17" width="6" height="9" rx="3"/><rect x="21" y="17" width="6" height="9" rx="3"/>',body:'<path d="M3 5h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H13l-6 5v-5H3zM8 15q3-6 7 0t7-2"/>',own:'<rect x="10" y="3" width="10" height="15" rx="5"/><path d="M5 14a10 10 0 0 0 20 0M15 24v3"/>',move:'<path d="M5 25l3-9L21 3l6 6-13 13zM18 6l6 6"/>',base:'<path d="M8 27V4M8 5h15l-4 6 4 6H8"/>',rev:'<path d="M6 11a10 10 0 1 1-1 7M5 5v7h7"/>'};
@@ -534,9 +552,10 @@ const pbt=()=>{$('pb').innerHTML=la.paused?PI:PA;$('pb').setAttribute('aria-labe
 for(const e of['play','pause','ended'])la.addEventListener(e,pbt);for(const e of['timeupdate','loadedmetadata','emptied','seeked'])la.addEventListener(e,ptm);pbt();$('sk').oninput=()=>{la.currentTime=+$('sk').value};$('pb').onclick=()=>{if(la.paused)la.play().catch(()=>{});else la.pause()};
 
 const setDay=()=>{const t=doneOn(ymd());day=t.length?t.at(-1)[0]:nextDay()||DAYN};setDay();paint();
-(async()=>{draw();home();idb=await openDB();if(idb)try{T=(await tx('readonly',s=>s.getAllKeys())).filter(k=>TRACKS[k]);sortT()}catch{}
+(async()=>{draw();home();idb=await openDB();if(idb)try{T=(await tx('readonly',s=>s.getAllKeys())).filter(k=>TRACKS[k]);T.forEach(k=>HAVE.add(k));sortT()}catch{}
+ if(cloud()){T=Object.keys(TRACKS);sortT()}
  cdBox();
- if(T.length)await start();$('sync').textContent='기록은 이 기기에 저장돼요.';AZ.token().catch(()=>{});needBox();if(needPack().length){$('empty').hidden=false;$('lt').textContent='음원을 넣어 주세요';$('lmsg').textContent='처음 한 번만 넣으면 다음부터는 바로 시작돼요.';$('man').open=true}})();
+ if(T.length)await start();$('sync').textContent=cloud()?'기록은 핸드폰과 컴퓨터에서 이어져요.':'기록은 이 기기에 저장돼요.';AZ.token().catch(()=>{});needBox();if(cloud()){cloudSync(true);bring()}else if(AAT_API)askLogin();else if(needPack().length){$('empty').hidden=false;$('lt').textContent='음원을 넣어 주세요';$('lmsg').textContent='처음 한 번만 넣으면 다음부터는 바로 시작돼요.';$('man').open=true}})();
 document.fonts?.ready.then(()=>draw());
 }
 </script></body></html>
