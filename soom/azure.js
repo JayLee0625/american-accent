@@ -6,7 +6,7 @@ const AZ = (() => {
   let tok = null, tokAt = 0, tokP = null, usage = null, off = false;
   async function token(fresh) {
     if (!fresh && tok && Date.now() - tokAt < 9 * 60e3) return tok;
-    tokP ??= call('token').finally(() => tokP = null); const t = await tokP; if (t.usage) usage = t.usage;
+    tokP ??= call('token').catch(() => call('token')).finally(() => tokP = null); const t = await tokP; if (t.usage) usage = t.usage;
     off = !t.enabled; if (off) throw { code: t.reason === 'free-tier-used' ? 'quota' : 'server', detail: t.reason }; tok = t; tokAt = Date.now(); return t;
   }
   let sdkP = null, noPros = false;
