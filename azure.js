@@ -36,7 +36,7 @@ const AZ = (() => {
     const B = L.map(q => q.NBest?.[0]).filter(q => q?.Words?.length); if (!B.length) throw { code: 'none' };
     const W = B.flatMap(b => b.Words).filter(w => w.Duration), wt = B.map(b => b.Words.length), sum = wt.reduce((a, v) => a + v, 0), avg = k => { let t = 0, n = 0; B.forEach((b, i) => { const v = b.PronunciationAssessment?.[k]; if (v != null) { t += v * wt[i]; n += wt[i] } }); return n ? Math.round(t / n) : null };
     return { heard: L.map(q => q.DisplayText || q.NBest?.[0]?.Display || '').join(' ').trim(), acc: avg('AccuracyScore'), flu: avg('FluencyScore'), pros: avg('ProsodyScore'), n: sum,
-      words: W.map(w => ({ w: w.Word, s: w.Offset / 1e7 - PAD, e: (w.Offset + w.Duration) / 1e7 - PAD, a: Math.round(w.PronunciationAssessment?.AccuracyScore ?? 100), err: w.PronunciationAssessment?.ErrorType, ph: (w.Phonemes || []).map(p => [p.Phoneme, Math.round(p.PronunciationAssessment?.AccuracyScore ?? 100)]) })) };
+      words: W.map(w => ({ w: w.Word, s: w.Offset / 1e7 - PAD, e: (w.Offset + w.Duration) / 1e7 - PAD, a: Math.round(w.PronunciationAssessment?.AccuracyScore ?? 100), err: w.PronunciationAssessment?.ErrorType, ph: (w.Phonemes || []).map(p => [p.Phoneme, Math.round(p.PronunciationAssessment?.AccuracyScore ?? 100), p.Offset == null ? null : p.Offset / 1e7 - PAD, p.Offset == null ? null : (p.Offset + p.Duration) / 1e7 - PAD]) })) };
   }
   async function say(text) {
     const S = await sdk(), c = await token(), cfg = S.SpeechConfig.fromAuthorizationToken(c.token, c.region); cfg.speechSynthesisOutputFormat = S.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3; cfg.speechSynthesisVoiceName = get().voice || 'en-US-AvaMultilingualNeural';
