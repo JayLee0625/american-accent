@@ -65,7 +65,7 @@ p,h1,h2,h3{margin:0;font-weight:700}h1{line-height:1.05}.txt{font:400 16px/1.5 "
 #modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}#modes button{border-color:transparent;background:#ecd7a4;padding:4px 0;font-size:19px}#modes [aria-pressed=true]{background:var(--ink);color:var(--cr)}
 #rec{width:100%;min-height:72px;border-radius:36px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;background:#fff;border:3px solid var(--red);color:var(--red)}#rec i{width:26px;height:26px;border-radius:50%;background:var(--red);flex:none}#rec.on{background:var(--red);color:#fff}#rec.on i{background:#fff;border-radius:5px;animation:beat .7s infinite alternate}@keyframes beat{to{transform:scale(.7)}}#eye[aria-pressed=true]{background:var(--ye)}
 #rt{font-size:29px;line-height:1.15;margin-bottom:8px}#rub{height:150px;display:grid;place-items:center;margin:14px 0 6px;background:var(--sea);border-radius:18px;overflow:hidden}#rubw{width:42%;height:78px;min-height:0;border:9px solid var(--red);border-radius:40px;background:var(--un);font-size:30px;padding:0;transition:width .3s cubic-bezier(.3,1.9,.6,1),height .3s;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap}#rubt{display:inline-block;transition:transform .3s,letter-spacing .3s}#rubw.pull{width:94%;height:58px;transition:width 1.4s ease-out,height 1.4s}#rubw.pull #rubt{letter-spacing:.32em;transform:scale(1.25);transition:all 1.4s ease-out}
-#azr{margin-top:14px}#azw{text-align:center}#rl:not([data-h=''])::after{content:attr(data-h);display:block;font-size:16px;line-height:1.3;font-weight:400}.vr{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border-top:2px dashed #cda96a;padding:10px 0;margin-top:8px;line-height:1.2}.vr+.vr{margin-top:0}.vp{width:48px;height:48px;border-radius:50%;padding:0;background:var(--red);border:0;color:#fff;font-size:18px}.vr span{display:block;font-size:18px;overflow-wrap:anywhere}.vr small{font-size:15px;color:var(--mute)}.vd{border:0;background:none;text-decoration:underline;font-size:17px;padding:0}body.gate main>:not(#empty),body.gate #nav,body.gate #man{display:none!important}#allgo:disabled{opacity:.7}#sks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}#sks div{border:2px dashed #cda96a;border-radius:14px;padding:8px 4px;text-align:center;line-height:1.15}#sks b{display:block;font-size:19px}#sks span{font-size:14.500px;color:var(--mute)}#sks .r{border:2px solid var(--ink);background:var(--un)}#sks .m{border:2px solid var(--red);background:var(--red);color:#fff}#sks .m span{color:#fff}
+#azr{margin-top:14px}#azw{text-align:center}#rl:not([data-h=''])::after{content:attr(data-h);display:block;font-size:16px;line-height:1.3;font-weight:400}.nxt{width:100%;margin-top:10px;border:3px solid var(--ink);border-radius:999px;background:none;color:var(--ink);padding:12px;font-size:21px;font-weight:700}.nxt:disabled{opacity:.5}.vr{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border-top:2px dashed #cda96a;padding:10px 0;margin-top:8px;line-height:1.2}.vr+.vr{margin-top:0}.vp{width:48px;height:48px;border-radius:50%;padding:0;background:var(--red);border:0;color:#fff;font-size:18px}.vr span{display:block;font-size:18px;overflow-wrap:anywhere}.vr small{font-size:15px;color:var(--mute)}.vd{border:0;background:none;text-decoration:underline;font-size:17px;padding:0}body.gate main>:not(#empty),body.gate #nav,body.gate #man{display:none!important}#allgo:disabled{opacity:.7}#sks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}#sks div{border:2px dashed #cda96a;border-radius:14px;padding:8px 4px;text-align:center;line-height:1.15}#sks b{display:block;font-size:19px}#sks span{font-size:14.500px;color:var(--mute)}#sks .r{border:2px solid var(--ink);background:var(--un)}#sks .m{border:2px solid var(--red);background:var(--red);color:#fff}#sks .m span{color:#fff}
 #seal{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto}#seal>svg{position:fixed;inset:0;width:100%;height:100%}#seal .in{position:relative;max-width:520px;min-height:100%;margin:auto;padding:36px 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center}#sk1{font-size:25px;color:var(--ye)}#st{font-size:clamp(29px,9vw,40px);margin-top:4px}#s0{position:relative;flex:1;min-height:300px;margin:14px 0}#s0>svg{position:absolute;inset:0;width:100%;height:100%}#s1{position:absolute;left:50%;top:50%;width:222px;height:222px;margin:-111px 0 0 -111px;transform:rotate(-10deg)}#s2{position:absolute;right:2%;top:4%;border:4px solid var(--ink);color:var(--ink);background:var(--ye);border-radius:14px;padding:4px 12px;font-size:25px;transform:rotate(11deg)}#snt{margin:13px 0}
 #seal.on #s1{animation:pound .5s cubic-bezier(.6,0,.9,.4) both}#seal.on #s2{animation:pound2 .5s .7s cubic-bezier(.6,0,.9,.4) both}#seal.on #s0{animation:shake .22s .43s,shake .22s 1.13s}
 @keyframes pound{0%{opacity:0;transform:scale(3.4) rotate(14deg)}40%{opacity:1}86%{transform:scale(.93) rotate(-10deg)}100%{transform:scale(1) rotate(-10deg)}}@keyframes pound2{0%{opacity:0;transform:scale(3.4) rotate(30deg)}40%{opacity:1}86%{transform:scale(.9) rotate(11deg)}100%{transform:scale(1) rotate(11deg)}}@keyframes shake{25%{transform:translate(-5px,7px) rotate(-1deg)}60%{transform:translate(4px,-3px) rotate(.7deg)}}
@@ -143,6 +143,7 @@ p,h1,h2,h3{margin:0;font-weight:700}h1{line-height:1.05}.txt{font:400 16px/1.5 "
 <div class="sub s4" id="s4"><button id="hear">원어민</button><button id="mine" disabled>내 소리</button><button id="ab" disabled>번갈아</button><button id="hard" aria-pressed="false">어려워요</button></div>
 <button id="okb" class="lnk" style="margin-top:10px" hidden>한 번 더 해볼래요</button>
 <button id="snx" hidden></button>
+<button id="skip" class="nxt" hidden></button>
 </div></div>
 <div id="side" class="card">
 <div id="rev" hidden style="margin-bottom:16px"><button id="revgo" class="go" style="font-size:23px"></button></div>
@@ -438,13 +439,13 @@ $('more2').onclick=()=>$('more').onclick();
 const needPack=()=>[...new Set(TR.flatMap(t=>[...t.feel,...t.body]).filter(x=>!HAVE.has(x[0])).map(x=>PACKN[PACKS[x[0]]].replace('.zip','')))].sort();
 function needBox(){const n=needPack();$('needz').textContent=n.length?`고무줄 3일에 필요한 묶음: ${n.join(', ')}`:'고무줄 3일에 필요한 음원이 모두 있어요.'}
 const EXT={};for(const t of TR)for(const[k,i,x]of[...t.feel,...t.body])EXT[k+i]=x.replaceAll('*','');
-const IC={feel:'<path d="M4 18v-3a11 11 0 0 1 22 0v3"/><rect x="3" y="17" width="6" height="9" rx="3"/><rect x="21" y="17" width="6" height="9" rx="3"/>',body:'<path d="M3 5h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H13l-6 5v-5H3zM8 15q3-6 7 0t7-2"/>',own:'<rect x="10" y="3" width="10" height="15" rx="5"/><path d="M5 14a10 10 0 0 0 20 0M15 24v3"/>',move:'<path d="M5 25l3-9L21 3l6 6-13 13zM18 6l6 6"/>',base:'<path d="M8 27V4M8 5h15l-4 6 4 6H8"/>',rev:'<path d="M6 11a10 10 0 1 1-1 7M5 5v7h7"/>'};
-const MIN={base:'2분',rev:'2분',feel:'7분',body:'8분',move:'8분',own:'5분'};
+const IC={again:'<path d="M24 9a11 11 0 1 0 2 8M25 3v7h-7"/>',feel:'<path d="M4 18v-3a11 11 0 0 1 22 0v3"/><rect x="3" y="17" width="6" height="9" rx="3"/><rect x="21" y="17" width="6" height="9" rx="3"/>',body:'<path d="M3 5h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H13l-6 5v-5H3zM8 15q3-6 7 0t7-2"/>',own:'<rect x="10" y="3" width="10" height="15" rx="5"/><path d="M5 14a10 10 0 0 0 20 0M15 24v3"/>',move:'<path d="M5 25l3-9L21 3l6 6-13 13zM18 6l6 6"/>',base:'<path d="M8 27V4M8 5h15l-4 6 4 6H8"/>',rev:'<path d="M6 11a10 10 0 1 1-1 7M5 5v7h7"/>'};
+const MIN={again:'',base:'2분',rev:'2분',feel:'7분',body:'8분',move:'8분',own:'5분'};
 function parts(n){const s=dst(n);return ORD.map(id=>{const L=stage(id,n).length;return{id,t:TT[id],d:MIN[id],now:s['p_'+id]||0,all:L,ok:(s['p_'+id]||0)>=L}}).filter(q=>q.all)}
 function go(v){if(ses)endSes();stopAll();la.pause();nav=v;paint();scrollTo(0,0);if(v==='free'&&!cur&&ready)start()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{fresh=0;if(b.dataset.v==='today'){const t=doneOn(ymd());day=t.length?t.at(-1)[0]:nextDay()||DAYN}go(b.dataset.v)});
 function paint(){const B=document.body.classList,fr=nav==='free'&&!ses;B.toggle('ses',!!ses);B.toggle('free',fr);if(ses||!fr)B.remove('mL');
- $('nav').hidden=!!ses;$('sbar').hidden=!ses;$('app').hidden=!(ses||fr&&cur);$('trn').hidden=$('snx').hidden=!ses;$('okb').hidden=true;if(!ses){$('stage').hidden=false;$('k1').textContent='원어민 산길';$('k2').hidden=$('s4').hidden=$('hard').hidden=false}
+ $('nav').hidden=!!ses;$('sbar').hidden=!ses;$('app').hidden=!(ses||fr&&cur);$('trn').hidden=$('snx').hidden=!ses;$('skip').hidden=true;$('okb').hidden=true;if(!ses){$('stage').hidden=false;$('k1').textContent='원어민 산길';$('k2').hidden=$('s4').hidden=$('hard').hidden=false}
  for(const v of['today','map','log','state','set'])$('v-'+v).hidden=nav!==v||!!ses;const N=nav==='state'?'map':nav==='set'?'today':nav;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===N));
  if(ses)return trui();({today,map:mapV,log:logV,state:stateV,set:setV})[nav]?.()}
 
@@ -457,7 +458,7 @@ function today(){const n=day,s=dst(n),P=parts(n),T=TR[n-1],left=P.filter(q=>!q.o
  const S0=startD(),wait=S0&&!s.st&&S0>ymd()?dleft(S0):0,ask=!S0;$('pickc').hidden=!ask;$('tasks').parentElement.hidden=ask;$('skc').hidden=ask||!T;if(T)$('skc').textContent=`오늘의 기술 · ${SKILLS[T.sk][0]} · ${T.step}`;if(ask){$('pickn').textContent=note($('pick1').value);$('pickgo').disabled=!okD($('pick1').value)}
  $('td').textContent=KO(n);$('tn').textContent=allDone();$('tm').textContent=`Day ${n} · `+(s.st?mdS(s.date)+(s.st===1?' 완료':' 절반 완료'):wait?`${md(D0(S0))} 출발, D-${wait}`:md(new Date()));
  const S=STATES[n-1][6];let v=box([n],362/262,Math.max(225,Math.min(430,Math.max(S[2],S[3])*2.1)),n===49?1.15:1.5);$('tmap').innerHTML=mapSVG(v,dst,{cur:s.st?0:n,r:n<14?24:22,codes:1});
- $('tasks').replaceChildren(...P.map(q=>{const b=el('button',q.ok?'ok':'');b.innerHTML=`<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="${SRED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[q.id]}</svg>`;b.append(el('span','',q.t),el('span','c',q.ok?'완료':q.now?`${Math.min(q.now,q.all)} / ${q.all}`:q.d));b.disabled=!ready;b.onclick=()=>open(q.id,q.ok);return b}));
+ $('tasks').replaceChildren(...P.map(q=>{const b=el('button',q.ok?'ok':'');b.innerHTML=`<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="${SRED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[q.id]}</svg>`;b.append(el('span','',q.t),el('span','c',q.id==='again'&&q.ok&&missed(n).length?`${missed(n).length}문장 남음`:q.ok?'완료':q.now?`${Math.min(q.now,q.all)} / ${q.all}`:q.d||q.all+'문장'));b.disabled=!ready;b.onclick=()=>open(q.id,q.ok);return b}));
  const g=$('tgo'),h=$('thalf');g.disabled=!ready;h.hidden=true;h.disabled=!ready;$('tnote').textContent=s.st?'':T?`약 30분이면 ${KO(n)} 도장을 찍어요. 바쁜 날은 ‘내 말로 하기’만 해도 절반 도장을 받아요.`:'고무줄 3일을 마쳤어요! 해보니 어땠는지 알려주시면 다음 기술 ‘계단’을 이어서 만들게요.';$('tnote').hidden=!!s.st;if(!T){g.disabled=false;g.textContent='내 기술 보기';g.onclick=()=>go('log');return}
  if(s.st===1||s.st===2&&!left.length){const nx=nextDay();g.textContent=s.st===2?'온전한 도장으로 바꾸기':nx?`${RO(nx)} 떠나기`:'50개 주 완주! 지도 보기';g.onclick=s.st===2?()=>seal(1):nx?()=>{day=nx;paint();scrollTo(0,0)}:()=>go('map');return}
  if(!left.length){g.textContent='도장 찍기';g.onclick=()=>seal(1);return}
@@ -491,16 +492,19 @@ const timeOf=(k,s)=>{const t=+s.slice(1)/10|0;return `${t/60|0}:${String(t%60).p
 $('mprev').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()-1,1);logV()};$('mnext').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()+1,1);logV()};
 
 /* 훈련: 기술 하나를 느끼기 → 몸에 붙이기 → 옮기기 → 내 말로 */
-const ORD=['base','rev','feel','body','move','own'],TT={base:'첫 목소리 남기기',rev:'어제 고무줄 풀기',feel:'느끼기',body:'몸에 붙이기',move:'새 문장에 옮기기',own:'내 말로 하기'};
+const ORD=['base','rev','feel','body','move','again','own'],TT={again:'재학습',base:'첫 목소리 남기기',rev:'어제 고무줄 풀기',feel:'느끼기',body:'몸에 붙이기',move:'새 문장에 옮기기',own:'내 말로 하기'};
 const bare=t=>t.replaceAll('*',''),cap=t=>t.replace(/\*(.+?)\*/g,(_,x)=>x);
-const prevMoves=n=>{const o=[];for(let i=1;i<n;i++)if(TR[i-1]?.sk===TR[n-1]?.sk)for(const j of dst(i).again||[])o.push([i,j]);if(!o.length&&TR[n-2])o.push([n-1,0],[n-1,3],[n-1,5]);return o.slice(0,4)};
-function stage(id,n=day){const t=TR[n-1];if(!t)return[];if(id==='base')return n===1?[{t:'base'}]:[];if(id==='rev')return n>1&&TR[n-2]?.sk===t.sk?prevMoves(n).map(([d,j])=>({t:'move',d,j,s:TR[d-1].move[j]})):[];
- if(id==='feel')return[{t:'rule'},...t.feel.map(x=>({t:'feel',x}))];if(id==='body')return t.body.map((x,j)=>({t:'body',x,j}));if(id==='move')return t.move.map((s,j)=>({t:'move',d:n,j,s}));return[{t:'own'}]}
+/* 못한 문장: 따라 하기는 ba, 새 문장은 again에 번호로 모음. 하루의 재학습 목록은 rl */
+const PASS=70,missed=n=>[...(dst(n).ba||[]).map(j=>['b',j]),...(dst(n).again||[]).map(j=>['m',j])],item=(n,[k,j])=>k==='b'?{t:'body',d:n,j,x:TR[n-1].body[j]}:{t:'move',d:n,j,s:TR[n-1].move[j]};
+const prevMoves=n=>{const o=[];for(let i=1;i<n;i++)if(TR[i-1]?.sk===TR[n-1]?.sk)for(const r of missed(i))o.push(item(i,r));if(!o.length&&TR[n-2])for(const j of[0,3,5])o.push(item(n-1,['m',j]));return o.slice(0,6)};
+function stage(id,n=day){const t=TR[n-1];if(!t)return[];if(id==='base')return n===1?[{t:'base'}]:[];if(id==='rev')return n>1&&TR[n-2]?.sk===t.sk?prevMoves(n):[];if(id==='again')return(dst(n).rl||[]).map(r=>item(n,r));
+ if(id==='feel')return[{t:'rule'},...t.feel.map(x=>({t:'feel',x}))];if(id==='body')return t.body.map((x,j)=>({t:'body',d:n,x,j}));if(id==='move')return t.move.map((s,j)=>({t:'move',d:n,j,s}));return[{t:'own'}]}
 const hasAz=()=>typeof AZ!=='undefined'&&AZ.ready();let az=null,azb=false,solo=false,eye=false,mark1=false,rmode=2,own=null,got=false;
-async function open(id,redo){const L=stage(id),s=dst(day);if(!L.length)return paint();let i=redo?0:Math.min(s['p_'+id]||0,L.length-1);ses={id,L,i,redo:!!redo,rec:false};$('app').hidden=false;scrollTo(0,0);await show1()}
-async function show1(){const S=ses;if(!S)return;const q=S.L[S.i],test=TR[day-1].test;stopAll();S.rec=false;az=null;azb=false;solo=q.t!=='feel'&&q.t!=='body';own=null;got=false;mineBuf=null;R=null;A=null;$('res').hidden=true;msg('');eye=q.t==='move'||q.t==='body'&&!test;mark1=q.t==='body'&&!test;rmode=test?2:0;step=4;paint();draw();
- if(q.x){const[k,id]=q.x;if(cur!==k){fillTracks(k.slice(0,3));await openTrack(k,id)}if(ses!==S||cur!==k)return;if(mode!=='P')view('P');$('gap').value='all';cut();const j=segs.findIndex(x=>x.id===id);if(j<0)return;select(j);step=q.t==='body'&&!test?1:4}
- if(q.t==='own'||q.t==='base')own=await getV(q.t+day);if(ses!==S)return;trui()}
+const isT=()=>ses?.id==='body'&&!!TR[day-1].test;let hand='';
+async function open(id,redo){let L=stage(id);const s=dst(day);if(redo&&id==='again'){const l=missed(day);if(l.length)L=l.map(r=>item(day,r))}if(!L.length)return paint();let i=redo?0:Math.min(s['p_'+id]||0,L.length-1);ses={id,L,i,redo:!!redo,rec:false};$('app').hidden=false;scrollTo(0,0);await show1()}
+async function show1(){const S=ses;if(!S)return;const q=S.L[S.i],test=isT(),easy=q.t==='body'&&S.id!=='body';stopAll();S.rec=false;S.hi=0;S.was=q.j!=null&&missed(q.d).some(r=>r[0]===(q.t==='body'?'b':'m')&&r[1]===q.j);az=null;azb=false;solo=q.t!=='feel'&&q.t!=='body';own=null;got=false;mineBuf=null;R=null;A=null;$('res').hidden=true;msg('');eye=q.t==='move'||q.t==='body'&&!test;mark1=q.t==='body'&&!test;rmode=test||easy?2:0;step=4;paint();draw();
+ if(q.x){const[k,id]=q.x;if(cur!==k){fillTracks(k.slice(0,3));await openTrack(k,id)}if(ses!==S||cur!==k)return;if(mode!=='P')view('P');$('gap').value='all';cut();const j=segs.findIndex(x=>x.id===id);if(j<0)return;select(j);step=q.t==='body'&&!test&&!easy?1:4}
+ if(q.t==='own'||q.t==='base')own=await getV(q.t+day);if(ses!==S)return;trui();if(hand){msg(hand);hand=''}}
 function endSes(){ses=null;solo=false;own=null;stopAll();Mic.drop();la.pause();if(cur&&segs.length){A=null;mineBuf=null;R=null;$('gap').value='p';cut();if(segs.length)select(Math.min(si,segs.length-1))}}
 const getV0=async k=>{const f=mem.get('@v/'+k)||(await idbGet('@v/'+k));return f||null},keepV=(k,b)=>put('@v/'+k,b);
 async function playV(b){const x=await decode(await b.arrayBuffer());await play(x)}
@@ -526,14 +530,14 @@ function trui(){const S=ses;if(!S)return;const q=S.L[S.i],t=TR[day-1],test=t.tes
  const pl=$('trp');pl.hidden=on||!(has&&T!=='body'||got||own);$('tmine').textContent=busy?'멈추기':T==='base'?'내 첫 목소리 듣기':T==='own'?'내 이야기 듣기':'내 소리 듣기';
  const pv=$('tprev');pv.hidden=!(T==='own'&&day>1&&S.prev);pv.disabled=busy;
  $('s4').hidden=T!=='body'||!has||on;$('hard').hidden=true;$('hear').disabled=$('mine').disabled=$('ab').disabled=on;
- const yes=$('okb'),nx=$('snx');yes.hidden=true;nx.disabled=on;nx.hidden=false;let main=true,lab='다음으로';
+ const yes=$('okb'),nx=$('snx');yes.hidden=true;nx.disabled=on;nx.hidden=false;let main=true,lab='다음으로';const nxl=S.i+1<S.L.length?'다음 문장으로':'다음 단계로',step1=T==='feel'?!mark1:T==='body'?!S.rec&&!test&&rmode<2:T==='move'&&has&&!mark1,sk=$('skip');sk.hidden=on||!step1;sk.disabled=azb;sk.textContent=nxl;
  if(T==='feel'){lab=mark1?(S.i+1<S.L.length?'다음 예시':'다 찾았어요'):'정답 보기'}
- else if(T==='body'){main=S.rec||rmode===1&&!test;lab=S.rec?(S.i+1<S.L.length?'다음 문장으로':'다 했어요'):rmode===0&&!test?'천천히 말해보기':rmode===1&&!test?'원래 속도로 말해보기':'녹음 없이 넘어가기'}
- else if(T==='move'){if(has&&!mark1)lab='정답 보기';else if(has&&az?.total!=null){lab=S.i+1<S.L.length?'다음 문장으로':'다 했어요'}else if(has){lab='잘 늘였어요';yes.hidden=on}else{main=false;lab='녹음 없이 넘어가기'}}
+ else if(T==='body'){main=S.rec||rmode===1&&!test;lab=S.rec?(S.i+1<S.L.length?'다음 문장으로':'다 했어요'):rmode===0&&!test?'천천히 말해보기':rmode===1&&!test?'원래 속도로 말해보기':nxl}
+ else if(T==='move'){if(has&&!mark1)lab='정답 보기';else if(has&&az?.total!=null){lab=S.i+1<S.L.length?'다음 문장으로':'다 했어요'}else if(has){lab='잘 늘였어요';yes.hidden=on}else{main=false;lab=nxl}}
  else if(T==='own'){main=got||!!own;lab=main?'오늘 훈련 끝내기':'녹음하면 도장을 찍을 수 있어요';if(!main)nx.disabled=true}
  else if(T==='base'){main=got||!!own;lab=main?'훈련 시작하기':'나중에 녹음하기'}
  else lab='예시 들어보기';
- if(azb)nx.disabled=true;azDraw(on);keepUI(on);nx.textContent=lab;nx.className=main?'go pri':'lnk';if(!busy&&!on&&!rb.hidden)Mic.warm()}
+ if(azb)nx.disabled=true;azDraw(on);keepUI(on);nx.textContent=lab;nx.className=main?'go pri':step1||T==='own'||T==='base'?'lnk':'nxt';if(!busy&&!on&&!rb.hidden)Mic.warm()}
 $('eye').onclick=()=>{eye=!eye;const q=ses.L[ses.i];if(q.t==='feel'&&!eye)mark1=false;trui()};
 [...$('modes').children].forEach((b,i)=>b.onclick=()=>{stopAll();rmode=i;step=[1,2,4][i];$('res').hidden=true;mineBuf=null;R=null;msg('');trui();draw()});
 /* Azure 결과 */
@@ -549,23 +553,28 @@ async function azRun(q,x,a){if(!hasAz())return;const S=ses,my=token;az=null;azb=
   else if(q.t==='own'){o.bars.push(['유창함',r.flu??0]);const d=dst(day);setD(day,{oa:{acc:r.acc,pros:r.pros,flu:r.flu}})}
   if(r.acc!=null)o.bars.push(['발음',r.acc]);if(r.pros!=null)o.bars.push(['억양',r.pros]);az=o}catch(e){if(ses===S&&my===token)az={err:AZ.msg(e)}}finally{if(ses===S&&my===token){azb=false;trui()}}}
 $('ait').onclick=()=>run(async()=>{const q=ses.L[ses.i],t=bare(q.s[0]),k='tts/'+(AZ.get().voice||'')+t;let b=await getV(k);if(!b)try{b=await AZ.say(t);await keepV(k,b)}catch(e){msg(AZ.msg(e));return}await playV(b)});
-$('tplay').onclick=()=>{if(busy){stopAll();return trui()}const slow=ses.L[ses.i].t==='body'&&!TR[day-1].test&&rmode===1;run(()=>nat(slow?.75:1))};
+$('tplay').onclick=()=>{if(busy){stopAll();return trui()}const slow=ses.L[ses.i].t==='body'&&!isT()&&rmode===1;run(()=>nat(slow?.75:1))};
 $('tmine').onclick=()=>{if(busy){stopAll();return trui()}run(async()=>{if(mineBuf&&!own)return play(mineBuf);const b=await getV(ses.L[ses.i].t+day);if(b)await playV(b)})};
 $('tprev').onclick=()=>run(async()=>{const b=await getV('own'+(day-1));if(b)await playV(b)});
 /* 녹음은 누르면 시작, 다시 누르면 끝 */
 $('rec').onclick=()=>{if(recorder)return recorder.stop();const S=ses,q=S.L[S.i];
- az=null;if(q.t==='body')return run(async()=>{const hum=rmode===0&&!TR[day-1].test;await take(hum);if(!hum&&mineBuf&&R)await azRun(q,mineBuf)});
+ az=null;if(q.t==='body')return run(async()=>{const hum=rmode===0&&!isT();await take(hum);if(!hum&&mineBuf&&R)await azRun(q,mineBuf)});
  run(async()=>{const my=token;solo=true;mark1=false;mineBuf=null;A=null;const b=await capture(q.t==='move'?10000:q.t==='own'?90000:60000,q.t==='move'?1.4:1.8);if(!b||my!==token)return;
   if(q.t==='move'){const x=await decode(await b.arrayBuffer());const a=Engine.analyze(x.slice(),SR);if(!a?.st||!a.st.some(v=>v!=null)){msg('목소리가 잘 잡히지 않았어요. 마이크에 가까이서 한 번 더 해보세요.');return}mineBuf=x.slice(Math.max(0,Math.floor((a.lead-.08)*SR)),Math.ceil((a.lead+a.dur+.1)*SR));A=Engine.analyze(mineBuf.slice(),SR);got=true;trui();draw();await azRun(q,mineBuf,A)}
   else{own=b;got=true;const ok=await keepV(q.t+day,b);if(q.t==='base')vadd('base'+day,{k:'첫 목소리',t:'첫날 읽은 글'});if(!ok)msg('저장 공간이 부족해서 이 녹음은 창을 닫으면 사라져요.');if(q.t==='own'&&hasAz())await azRun(q,await decode(await b.arrayBuffer()))}})};
 $('okb').onclick=()=>{const q=ses.L[ses.i],s=dst(q.d);setD(q.d,{again:[...new Set([...(s.again||[]),q.j])],good:(s.good||[]).filter(j=>j!==q.j)});mineBuf=null;A=null;got=false;mark1=false;$('stage').hidden=true;trui()};
-$('snx').onclick=()=>{const S=ses,q=S.L[S.i],test=TR[day-1].test;stopAll();
+/* 못한 문장은 재학습에 담고, 잘하면 뺌 */
+function later(){const S=ses,q=S.L[S.i];if(q.t!=='body'&&q.t!=='move')return;const n=q.d,d=dst(n),b=q.t==='body',key=b?'ba':'again',was=d[key]||[],ok=b?Math.max(S.hi,S.id==='body'?d.sc?.[q.j]||0:0)>=PASS:(d.good||[]).includes(q.j)&&!was.includes(q.j),o={[key]:ok?was.filter(j=>j!==q.j):[...new Set([...was,q.j])]};
+ if(!ok&&n===day&&(d.rl||d.st)&&!(d.rl||[]).some(r=>r[0]===(b?'b':'m')&&r[1]===q.j))o.rl=[...(d.rl||[]),[b?'b':'m',q.j]];
+ setD(n,o);const t=bare(b?q.x[2]:q.s[0]);hand=!ok?`재학습에 ${S.was?'남겨뒀어요':'담았어요'}: “${t}”`:S.was?`이제 잘해요! 재학습에서 뺐어요: “${t}”`:''}
+$('skip').onclick=()=>{stopAll();later();adv()};
+$('snx').onclick=()=>{const S=ses,q=S.L[S.i],test=isT();stopAll();
  if(q.t==='feel'&&!mark1){eye=mark1=true;return trui()}
  if(q.t==='body'&&!S.rec&&!test&&rmode<2)return $('modes').children[rmode+1].click();
  if(q.t==='move'&&mineBuf&&az?.total==null){if(!mark1){mark1=true;return trui()}const s=dst(q.d);setD(q.d,{good:[...new Set([...(s.good||[]),q.j])],again:(s.again||[]).filter(j=>j!==q.j)})}
- adv()};
-$('sx').onclick=()=>{endSes();paint();scrollTo(0,0)};
-async function adv(){const S=ses;if(!S)return;const n=S.i+1,k='p_'+S.id;if(!S.redo)setD(day,{[k]:Math.max(dst(day)[k]||0,n)});
+ later();adv()};
+$('sx').onclick=()=>{hand='';endSes();paint();scrollTo(0,0)};
+async function adv(){const S=ses;if(!S)return;const n=S.i+1,k='p_'+S.id;if(!S.redo)setD(day,{[k]:Math.max(dst(day)[k]||0,n)});if(S.id==='move'&&n>=S.L.length&&!S.redo&&!dst(day).rl)setD(day,{rl:missed(day).slice(0,8)});
  if(n<S.L.length){S.i=n;scrollTo(0,0);if(S.L[n].t==='own')S.prev=await getV('own'+(day-1));return show1()}
  const nx=parts(day).find(q=>!q.ok);const redo=S.redo;endSes();if(!redo&&nx&&!dst(day).st)return open(nx.id);nav='today';paint();scrollTo(0,0);if(!redo&&!nx&&dst(day).st!==1)seal(1)}
 /* 고무줄: 누르고 있으면 늘어남 */
@@ -573,12 +582,12 @@ async function adv(){const S=ses;if(!S)return;const n=S.i+1,k='p_'+S.id;if(!S.re
 /* 기술 마스터 */
 const testDay=sk=>TR.findIndex(t=>t.sk===sk&&t.test)+1;
 function skill(sk){const n=testDay(sk);if(!n)return{ready:0};const s=dst(n),v=Object.values(s.sc||{}),t=TR[n-1],avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,good=(s.good||[]).length,days=TR.filter((x,i)=>x.sk===sk&&dst(i+1).st).length;return{ready:1,days,all:TR.filter(x=>x.sk===sk).length,avg,cnt:v.length,need:t.body.length,good,tried:s.st===1,ok:s.st===1&&v.length>=t.body.length&&avg>=75&&good>=6}}
-function onScore(r){const p=prog[SK]??={},v=p[ymd()]??={n:0,t:0};v.n++;v.t+=r.total;for(const k in r.s)v[k]=(v[k]||0)+r.s[k];v.at=Date.now();save(SK);if(ses?.id==='body'){ses.rec=true;const d=dst(day),j=ses.L[ses.i].j,o={sc:{...d.sc,[j]:Math.max(d.sc?.[j]||0,r.total)}};if(!d.st)Object.assign(o,{tn:(d.tn||0)+1,tt:(d.tt||0)+r.total});setD(day,o);if(TR[day-1].test){eye=mark1=true}}}
+function onScore(r){const p=prog[SK]??={},v=p[ymd()]??={n:0,t:0};v.n++;v.t+=r.total;for(const k in r.s)v[k]=(v[k]||0)+r.s[k];v.at=Date.now();save(SK);if(ses?.L[ses.i].t==='body'){ses.rec=true;const q=ses.L[ses.i],n=q.d,d=dst(n),j=q.j;ses.hi=Math.max(ses.hi,r.total);if(TR[n-1].test&&ses.id!=='body')return;const o={sc:{...d.sc,[j]:Math.max(d.sc?.[j]||0,r.total)}};if(!d.st)Object.assign(o,{tn:(d.tn||0)+1,tt:(d.tt||0)+r.total});setD(n,o);if(isT()){eye=mark1=true}}}
 
 /* 도장 꽝꽝 */
 let ac=null;function thud(v){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3);const b=ac.createBuffer(1,ac.sampleRate*.06,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),h=ac.createGain();h.gain.value=v*.6;s.buffer=b;s.connect(h).connect(ac.destination);s.start(t)}catch{}try{navigator.vibrate?.(60)}catch{}}
 $('rays').innerHTML=Array.from({length:18},(_,i)=>{const q=a=>`${195+900*Math.cos(a)} ${354+900*Math.sin(a)}`,a=i*Math.PI/9;return`<path d="M195 354L${q(a-.09)}L${q(a+.09)}z" fill="#fff0cc" fill-opacity=".1"/>`}).join('');
-function seal(st){const n=day,old=dst(n);if(startD()>ymd())setStart(ymd());setD(n,{st,date:old.date||ymd()});const s=dst(n),k=streak(),O=$('seal'),nx=nextDay();$('s0').innerHTML=stateSVG(n)+`<div id="s1">${stampSVG(n,dot(s.date),st===2)}</div><div id="s2">${allDone()===1?'첫 번째':allDone()+'번째'} 주</div>`;
+function seal(st){hand='';const n=day,old=dst(n);if(startD()>ymd())setStart(ymd());setD(n,{st,date:old.date||ymd()});const s=dst(n),k=streak(),O=$('seal'),nx=nextDay();$('s0').innerHTML=stateSVG(n)+`<div id="s1">${stampSVG(n,dot(s.date),st===2)}</div><div id="s2">${allDone()===1?'첫 번째':allDone()+'번째'} 주</div>`;
  $('sk1').textContent=st===2?'오늘도 걸었다는 게 중요해요':'오늘도 해냈어요';$('st').textContent=KO(n)+(st===2?' 절반!':' 완료!');$('s3').replaceChildren(...[[k+'일','연속 탐험'],[s.tn?Math.round(s.tt/s.tn)+'점':'없음','오늘 평균'],[DAYN-allDone()+'','남은 주']].map(([a,b])=>{const e=el('div');e.append(el('strong','',a),b);return e}));{const q=TR[n-1]?.test?skill(TR[n-1].sk):null;$('snt').textContent=q?.ok?`${SKILLS[TR[n-1].sk][0]} 마스터! 평균 ${q.avg}점, 새 문장 ${q.good}개`:q&&st===1?`시험 결과 ${q.avg}점, 새 문장 ${q.good}개. 75점과 6개를 넘으면 마스터예요.`:nx?`다음은 ${RO(nx)} 떠나요`:'50개 주를 모두 다녀왔어요!'}
  O.hidden=false;O.className='';O.scrollTop=0;void O.offsetWidth;O.className='on';const q=matchMedia('(prefers-reduced-motion:reduce)').matches;setTimeout(()=>thud(.9),q?0:430);setTimeout(()=>thud(.7),q?0:1130);$('sok').focus({preventScroll:true});fresh=n;paint()}
 $('sok').onclick=()=>{$('seal').hidden=true;reg=0;go('map')};
